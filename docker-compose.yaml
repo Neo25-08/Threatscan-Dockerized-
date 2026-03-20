@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    container_name: threatscan_app
+    depends_on:
+      - db
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    privileged: true
+    pid: host
+
+  db:
+    image: mysql:8.0
+    container_name: threatscan_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+    ports:
+      - "3306:3306"
